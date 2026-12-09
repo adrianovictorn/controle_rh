@@ -1,0 +1,52 @@
+# Produção: PostgreSQL + backend + frontend (nginx). Variáveis no arquivo .env ao lado (modelo: .env.example).
+# Subir:   docker compose -f docker-compose.prod.yml up -d --build
+# Guia:    docs/05-deploy.md
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-controle_pagamento}
+      POSTGRES_USER: ${POSTGRES_USER:-controle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Sem portas publicadas: o banco só é acessível pela rede interna do compose.
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DOCKER_COMPOSE_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-controle_pagamento}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-controle}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      # Lê o IP real do usuário no cabeçalho X-Forwarded-For enviado pelo nginx (vai para a auditoria).
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      APP_JWT_SECRET: ${APP_JWT_SECRET:?defina APP_JWT_SECRET no .env}
+      APP_ADMIN_LOGIN: ${APP_ADMIN_LOGIN:-}
+      APP_ADMIN_SENHA: ${APP_ADMIN_SENHA:-}
+      APP_ENTIDADE: ${APP_ENTIDADE:-}
+      APP_CORS_ORIGENS: ${APP_CORS_ORIGENS:-}
+    # Sem portas publicadas: o acesso é pelo nginx do frontend.
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    # Só na própria máquina: o nginx do servidor (com HTTPS) repassa para cá. Ver deploy/nginx-servidor.conf.
+    ports:
+      - "${ENDERECO_HTTP:-127.0.0.1}:${PORTA_HTTP:-8080}:80"
+
+volumes:
+  dados-postgres:
