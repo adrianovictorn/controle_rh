@@ -20,3 +20,6 @@ BRAD*.txt
 /.vscode/
 /.github/modernize/
 .claude/settings.local.json
+
+# Testes temporários de diagnóstico com os arquivos reais (não versionar)
+Tmp*Test.java
