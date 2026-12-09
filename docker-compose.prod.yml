@@ -46,7 +46,7 @@ services:
       - backend
     # Só na própria máquina: o nginx do servidor (com HTTPS) repassa para cá. Ver deploy/nginx-servidor.conf.
     ports:
-      - "${ENDERECO_HTTP:-127.0.0.1}:${PORTA_HTTP:-8080}:80"
+      - "${ENDERECO_HTTP:-127.0.0.1}:${PORTA_HTTP:-8095}:80"
 
 volumes:
   dados-postgres:
