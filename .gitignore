@@ -1,0 +1,22 @@
+# Dados reais de servidores (nomes, contas bancárias, salários) — LGPD: nunca versionar
+docs_ref/
+dados-locais/
+# Arquivos bancários e de folha, em qualquer pasta
+*.ret
+*.RET
+*.rem
+*.REM
+FP*.txt
+BRAD*.txt
+**/src/test/resources/**/*.pdf
+**/src/test/resources/**/*.txt
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Configurações locais desta máquina
+/.vscode/
+/.github/modernize/
+.claude/settings.local.json

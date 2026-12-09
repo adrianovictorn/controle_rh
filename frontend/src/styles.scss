@@ -1,0 +1,86 @@
+// IBM Carbon Design System (tema white). As fontes IBM Plex são servidas do próprio build, sem CDN.
+@use '@carbon/styles' with (
+  $font-path: '@ibm/plex'
+);
+@use '@carbon/styles/scss/type';
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+// Tabelas largas rolam dentro do próprio contêiner, sem empurrar a página para os lados.
+cds-table-container {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// Área de conteúdo à direita da navegação lateral fixa do UI Shell.
+.app-conteudo {
+  padding: 4rem 1rem 2rem;
+  max-width: 100vw;
+  box-sizing: border-box;
+
+  @media (min-width: 42rem) {
+    padding: 4rem 2rem 2rem;
+  }
+
+  @media (min-width: 66rem) {
+    margin-left: 16rem;
+  }
+}
+
+.pagina-titulo {
+  margin: 1.5rem 0 1rem;
+}
+
+.pagina-descricao {
+  margin-bottom: 1.5rem;
+  max-width: 48rem;
+}
+
+// Linha de filtros/ações acima das tabelas.
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+
+  > * {
+    min-width: 12rem;
+  }
+}
+
+// Indicadores em tiles (totais da conciliação e dos relatórios).
+.grade-indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.indicador-valor {
+  display: block;
+  margin: 0.5rem 0 0.25rem;
+  @include type.type-style('heading-04');
+}
+
+.texto-direita {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 32rem;
+}
+
+.pilha-notificacoes {
+  position: fixed;
+  top: 3.5rem;
+  right: 1rem;
+  z-index: 9000;
+}

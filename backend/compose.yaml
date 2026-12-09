@@ -1,0 +1,10 @@
+# Banco local de desenvolvimento. A porta fica acessível só nesta máquina.
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=controle_pagamento'
+      - 'POSTGRES_USER=controle'
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dev-local-apenas}'
+    ports:
+      - '127.0.0.1::5432'
